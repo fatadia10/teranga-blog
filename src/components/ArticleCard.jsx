@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { tempsDeLecture } from "../contenus";
+import { ILLUSTRATIONS, tempsDeLecture } from "../contenus";
 
 export default function ArticleCard({ article, estFavori, onToggleFavori }) {
   const extrait =
@@ -9,6 +9,14 @@ export default function ArticleCard({ article, estFavori, onToggleFavori }) {
 
   return (
     <article className="carte-article">
+      {/* Image décorative : le titre et le thème sont déjà écrits à côté. */}
+      <img
+        className="carte-image"
+        src={ILLUSTRATIONS[article.theme].src}
+        alt=""
+        width="640"
+        height="400"
+      />
       <h2>
         <Link to={`/articles/${article.id}`}>{article.title}</Link>
       </h2>

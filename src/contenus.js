@@ -5,6 +5,30 @@
 
 export const THEMES = ["Cuisine", "Musique", "Quartiers", "Artisanat", "Langue"];
 
+// Une illustration par thème, dans l'esprit des peintures sous-verre.
+export const ILLUSTRATIONS = {
+  Cuisine: {
+    src: "/illustrations/cuisine.svg",
+    alt: "Un grand bol de ceebu jën vu du dessus, avec deux cuillères",
+  },
+  Musique: {
+    src: "/illustrations/musique.svg",
+    alt: "Deux tambours sabar et une baguette",
+  },
+  Quartiers: {
+    src: "/illustrations/quartiers.svg",
+    alt: "Un car rapide jaune et bleu dans une rue",
+  },
+  Artisanat: {
+    src: "/illustrations/artisanat.svg",
+    alt: "Deux paniers tressés aux motifs colorés",
+  },
+  Langue: {
+    src: "/illustrations/langue.svg",
+    alt: "Deux personnes se saluent en wolof : Nanga def ? Maa ngi fi !",
+  },
+};
+
 export const contenus = [
   {
     id: 1,

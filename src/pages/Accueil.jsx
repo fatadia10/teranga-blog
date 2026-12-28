@@ -6,7 +6,7 @@ import { useTitre } from "../useTitre";
 import EtatRequete from "../components/EtatRequete";
 import ListeArticles from "../components/ListeArticles";
 
-const NOMBRE_A_LA_UNE = 6;
+const NOMBRE_A_LA_UNE = 7;
 
 export default function Accueil() {
   useTitre("");

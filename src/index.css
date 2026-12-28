@@ -239,6 +239,15 @@ button:active {
   --peinture: var(--tole);
 }
 
+.carte-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-bottom: var(--trait);
+}
+
 .carte-article h2 {
   margin: 0;
   padding: 1.1rem;
@@ -348,7 +357,18 @@ button:active {
   max-width: 22ch;
 }
 
-.page-article > h1 + p {
+.article-image {
+  font-size: 1.175rem; /* même largeur que le texte, mesurée en ch */
+  display: block;
+  width: 100%;
+  max-width: 68ch;
+  height: auto;
+  margin-bottom: 1.5rem;
+  border: var(--trait);
+  border-radius: var(--rayon);
+}
+
+.page-article > .article-texte {
   padding: 1.5rem;
   border: var(--trait);
   border-radius: var(--rayon);
@@ -632,34 +652,40 @@ textarea {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  /* À l'accueil, le premier article occupe quatre cases. */
+  /* À l'accueil, le premier article prend toute la largeur : image à gauche, texte à droite. */
   .page-accueil .carte-article:first-child {
-    grid-column: span 2;
-    grid-row: span 2;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1.3fr 1fr;
+    grid-template-rows: 1fr auto auto auto;
+  }
+
+  .page-accueil .carte-article:first-child .carte-image {
+    grid-row: 1 / -1;
+    height: 100%;
+    border-right: var(--trait);
+    border-bottom: 0;
   }
 
   .page-accueil .carte-article:first-child h2 {
     display: flex;
-    flex: 1;
     align-items: flex-end;
-    padding: 1.75rem;
-    font-size: 2.35rem;
+    padding: 1.5rem;
+    font-size: 1.9rem;
     line-height: 1.15;
   }
 
   .page-accueil .carte-article:first-child p {
-    flex: 0 1 auto;
-    padding: 1.25rem 1.75rem;
-    font-size: 1.175rem;
+    padding: 1.1rem 1.5rem;
   }
 
   .page-accueil .carte-article:first-child .infos-article {
     padding-bottom: 0;
-    font-size: 0.975rem;
   }
 
   .page-accueil .carte-article:first-child button {
-    margin: 0 1.75rem 1.75rem;
+    justify-self: start;
+    margin: 0 1.5rem 1.5rem;
   }
 }
 

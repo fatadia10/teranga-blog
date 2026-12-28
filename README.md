@@ -38,7 +38,7 @@ src/
   pages/              une page par route
   layouts/            menu et zone de page partagés
   router.jsx          table des routes
-  contenus.js         textes des articles et thèmes
+  contenus.js         illustrations, textes des articles et thèmes
   favorisStockes.js   lecture et enregistrement des favoris
   useTitre.js         titre de l'onglet
   index.css           style « car rapide »
@@ -48,4 +48,4 @@ src/
 
 La première version React (pages, routes, appels à l'API, favoris, commentaires, connexion simulée) a été
 réalisée avant l'usage de l'IA sur le code. Avec l'accord de l'enseignant, Claude a ensuite réalisé le style,
-les textes des articles, la conservation des favoris, le filtre par thème, l'escale au hasard et le carnet de voyage.
+les textes et les illustrations des articles, la conservation des favoris, le filtre par thème, l'escale au hasard et le carnet de voyage.

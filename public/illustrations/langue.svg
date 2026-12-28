@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+<rect width="640" height="400" fill="#1e7a5a"/>
+<g stroke="#04224a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="40" cy="40" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="40" cy="110" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="40" cy="180" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="40" cy="250" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="40" cy="320" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="40" cy="390" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="110" cy="40" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="110" cy="110" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="110" cy="180" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="110" cy="250" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="110" cy="320" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="110" cy="390" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="180" cy="40" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="180" cy="110" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="180" cy="180" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="180" cy="250" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="180" cy="320" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="180" cy="390" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="250" cy="40" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="250" cy="110" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="250" cy="180" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="250" cy="250" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="250" cy="320" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="250" cy="390" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="320" cy="40" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="320" cy="110" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="320" cy="180" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="320" cy="250" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="320" cy="320" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="320" cy="390" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="390" cy="40" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="390" cy="110" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="390" cy="180" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="390" cy="250" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="390" cy="320" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="390" cy="390" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="460" cy="40" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="460" cy="110" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="460" cy="180" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="460" cy="250" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="460" cy="320" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="460" cy="390" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="530" cy="40" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="530" cy="110" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="530" cy="180" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="530" cy="250" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="530" cy="320" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="530" cy="390" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="600" cy="40" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="600" cy="110" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="600" cy="180" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="600" cy="250" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="600" cy="320" r="7" fill="#2f9672" stroke="none"/>
+<circle cx="600" cy="390" r="7" fill="#2f9672" stroke="none"/>
+<path d="M84 38H270q18 0 18 18v36q0 18-18 18H238L216 136L210 110H84q-18 0-18-18v-36q0-18 18-18Z" fill="#fff8e7" /><text x="177.0" y="84" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="25" fill="#04224a" stroke="none">Nanga def ?</text><path d="M368 38H558q18 0 18 18v36q0 18-18 18H442L420 136L414 110H368q-18 0-18-18v-36q0-18 18-18Z" fill="#ffc72c" /><text x="463.0" y="84" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="25" fill="#04224a" stroke="none">Maa ngi fi !</text>
+<path d="M92 400C92 300 128 262 190 262S288 300 288 400Z" fill="#f26a00" />
+<path d="M352 400C352 300 392 262 450 262S548 300 548 400Z" fill="#7cc4ee" />
+<path d="M166 264Q190 300 214 264M190 288V400" fill="none" stroke="#ffc72c" stroke-width="8"/>
+<path d="M426 264Q450 300 474 264" fill="none" stroke="#fff8e7" stroke-width="8"/>
+<circle cx="413.0" cy="372.0" r="8" fill="#fff8e7" stroke="none"/><circle cx="406.5" cy="383.3" r="8" fill="#fff8e7" stroke="none"/><circle cx="393.5" cy="383.3" r="8" fill="#fff8e7" stroke="none"/><circle cx="387.0" cy="372.0" r="8" fill="#fff8e7" stroke="none"/><circle cx="393.5" cy="360.7" r="8" fill="#fff8e7" stroke="none"/><circle cx="406.5" cy="360.7" r="8" fill="#fff8e7" stroke="none"/><circle cx="400" cy="372" r="7" fill="#f26a00" stroke="none"/>
+<circle cx="463.0" cy="340.0" r="8" fill="#fff8e7" stroke="none"/><circle cx="456.5" cy="351.3" r="8" fill="#fff8e7" stroke="none"/><circle cx="443.5" cy="351.3" r="8" fill="#fff8e7" stroke="none"/><circle cx="437.0" cy="340.0" r="8" fill="#fff8e7" stroke="none"/><circle cx="443.5" cy="328.7" r="8" fill="#fff8e7" stroke="none"/><circle cx="456.5" cy="328.7" r="8" fill="#fff8e7" stroke="none"/><circle cx="450" cy="340" r="7" fill="#f26a00" stroke="none"/>
+<circle cx="513.0" cy="372.0" r="8" fill="#fff8e7" stroke="none"/><circle cx="506.5" cy="383.3" r="8" fill="#fff8e7" stroke="none"/><circle cx="493.5" cy="383.3" r="8" fill="#fff8e7" stroke="none"/><circle cx="487.0" cy="372.0" r="8" fill="#fff8e7" stroke="none"/><circle cx="493.5" cy="360.7" r="8" fill="#fff8e7" stroke="none"/><circle cx="506.5" cy="360.7" r="8" fill="#fff8e7" stroke="none"/><circle cx="500" cy="372" r="7" fill="#f26a00" stroke="none"/>
+<path d="M262 330L322 344" stroke-width="42"/><path d="M262 330L322 344" stroke="#f26a00" stroke-width="30"/><path d="M378 330L330 344" stroke-width="42"/><path d="M378 330L330 344" stroke="#7cc4ee" stroke-width="30"/>
+<rect x="296" y="326" width="34" height="32" rx="14" fill="#6b3f22" stroke-width="5"/><rect x="314" y="328" width="34" height="32" rx="14" fill="#8a5430" stroke-width="5"/>
+<rect x="175" y="236" width="30" height="38" rx="10" fill="#6b3f22"/><ellipse cx="190" cy="204" rx="39" ry="46" fill="#6b3f22"/><circle cx="194" cy="198" r="4.5" fill="#04224a" stroke="none"/><circle cx="215" cy="198" r="4.5" fill="#04224a" stroke="none"/><path d="M186 187q8-7 15-1M209 186q7-5 13 1" fill="none" stroke-width="4"/><path d="M206 200l6 14h-8" fill="none" stroke-width="4"/><path d="M192 224q12 13 24 0Z" fill="#fff8e7" stroke-width="4"/>
+<path d="M150 184Q150 142 190 142T230 184Q190 170 150 184Z" fill="#b52a18" /><path d="M160 168Q190 156 220 168" fill="none" stroke="#ffc72c" stroke-dasharray="1 11"/>
+<rect x="435" y="236" width="30" height="38" rx="10" fill="#8a5430"/><ellipse cx="450" cy="204" rx="39" ry="46" fill="#8a5430"/><circle cx="446" cy="198" r="4.5" fill="#04224a" stroke="none"/><circle cx="425" cy="198" r="4.5" fill="#04224a" stroke="none"/><path d="M454 187q-8-7 -15-1M431 186q-7-5 -13 1" fill="none" stroke-width="4"/><path d="M434 200l-6 14h8" fill="none" stroke-width="4"/><path d="M448 224q-12 13 -24 0Z" fill="#fff8e7" stroke-width="4"/>
+<path d="M408 190C396 150 426 134 450 138C462 118 506 122 502 150C510 164 500 182 492 190Q450 160 408 190Z" fill="#ffc72c" /><path d="M420 172Q450 146 488 172M462 144Q478 134 494 146" fill="none" stroke="#b52a18" stroke-width="5"/><circle cx="490" cy="220" r="6" fill="#ffc72c" stroke-width="4"/>
+</g>
+<rect x="15" y="15" width="610" height="370" rx="12" fill="none" stroke="#fff8e7" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 17"/>
+</svg>

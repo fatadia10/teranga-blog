@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useOutletContext, useParams } from "react-router";
 import { API_URL } from "../constants";
-import { habillerArticles, tempsDeLecture } from "../contenus";
+import { ILLUSTRATIONS, habillerArticles, tempsDeLecture } from "../contenus";
 import { useTitre } from "../useTitre";
 import EtatRequete from "../components/EtatRequete";
 import CommentaireForm from "../components/CommentaireForm";
@@ -107,7 +107,14 @@ export default function Article({ idProp }) {
               {article.theme} · {tempsDeLecture(article.body)} min de lecture
             </p>
             <h1>{article.title}</h1>
-            <p>{article.body}</p>
+            <img
+              className="article-image"
+              src={ILLUSTRATIONS[article.theme].src}
+              alt={ILLUSTRATIONS[article.theme].alt}
+              width="640"
+              height="400"
+            />
+            <p className="article-texte">{article.body}</p>
 
             {onToggleFavori && (
               <button type="button" onClick={() => onToggleFavori(article)}>
