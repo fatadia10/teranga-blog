@@ -1,130 +1,672 @@
-/* Feuille de style de départ : le projet évalue React, pas le CSS.
-   Tu peux l'utiliser telle quelle, la modifier, ou demander à une IA de réécrire tout le CSS
-   et de placer les classes (className) dans ton JSX : c'est la seule aide complète autorisée. */
+/* =========================================================
+   Teranga Blog : style « car rapide »
+   Tôle peinte, frises géométriques et lettrage d'enseigne.
+   Sommaire : 1. Variables  2. Base  3. Navigation  4. Titres
+   5. Boutons  6. Articles  7. Page article  8. Formulaires
+   9. Commentaires  10. Auteurs  11. Compte et 404  12. États
+   13. Écrans larges  14. Mouvement réduit
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700&display=swap");
+
+/* 1. Variables */
+:root {
+  --nuit: #04224a;
+  --orange: #f26a00;
+  --jaune: #ffc72c;
+  --ciel: #7cc4ee;
+  --brique: #b52a18;
+  --fond: #e6f1f9;
+  --tole: #ffffff;
+  --texte: #1d3353;
+
+  --titre: "Bowlby One", "Arial Black", Impact, sans-serif;
+  --corps: "Figtree", system-ui, -apple-system, sans-serif;
+
+  --trait: 3px solid var(--nuit);
+  --rayon: 14px;
+
+  /* Frise de triangles, réutilisée sous le menu, en bas de page, etc. */
+  --frise: conic-gradient(from 135deg at 50% 0, var(--jaune) 90deg, var(--orange) 0);
+}
+
+/* 2. Base */
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
-  background-color: #f7f8fa;
-  color: #1e293b;
+  background-color: var(--fond);
+  color: var(--texte);
+  font-family: var(--corps);
+  font-size: 1.0625rem;
+  line-height: 1.6;
 }
 
+a {
+  color: var(--nuit);
+  font-weight: 600;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  text-decoration-thickness: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brique);
+  outline-offset: 3px;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-layout::after {
+  content: "";
+  height: 20px;
+  border-top: var(--trait);
+  background: var(--frise) 0 0 / 34px 17px repeat-x;
+}
+
+.contenu-principal {
+  flex: 1;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+/* 3. Navigation */
 .barre-navigation {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 1rem;
-  padding: 1rem 1.5rem;
-  background-color: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 1rem 1rem calc(1rem + 17px);
+  background-color: var(--nuit);
+}
+
+.barre-navigation::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 17px;
+  background: var(--frise) 0 0 / 34px 17px repeat-x;
 }
 
 .marque-logo {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  text-decoration: none;
-  color: #0f172a;
-  font-weight: 700;
-  font-size: 1.15rem;
+  padding: 0.5rem 0.85rem;
+  background-color: var(--tole);
+  border-radius: 10px;
 }
 
 .logo-img {
-  height: 36px;
+  display: block;
+  height: 44px;
   width: auto;
 }
 
+/* Le nom est déjà écrit dans le logo : ce double est masqué à l'œil. */
+.marque-logo span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .liens-navigation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+  width: 100%;
 }
 
 .nav-lien {
-  text-decoration: none;
-  color: #475569;
-  padding: 0.4rem 0.75rem;
-  border-radius: 6px;
-}
-
-.nav-lien--actif {
-  background-color: #0f766e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.35rem 0.6rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
   color: #ffffff;
-  font-weight: 600;
+  font-size: 0.975rem;
+  text-align: center;
+  text-decoration: none;
 }
 
-.contenu-principal {
-  max-width: 1050px;
-  margin: 2rem auto;
-  padding: 0 1rem;
+.nav-lien:hover {
+  border-color: var(--jaune);
 }
 
+/* Lien actif : la plaque de destination du car. */
+.nav-lien--actif {
+  background-color: var(--jaune);
+  color: var(--nuit);
+  font-weight: 700;
+}
+
+.barre-navigation :focus-visible {
+  outline-color: var(--ciel);
+}
+
+/* 4. Titres */
+h1,
+h2,
+h3 {
+  color: var(--nuit);
+  font-family: var(--titre);
+  font-weight: 400;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.65rem, 5vw, 2.9rem);
+}
+
+h2 {
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+}
+
+/* 5. Boutons */
+button {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: var(--trait);
+  border-radius: 10px;
+  background-color: var(--jaune);
+  box-shadow: 0 4px 0 var(--nuit);
+  color: var(--nuit);
+  font: 700 1rem / 1.2 var(--corps);
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+button:hover {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--nuit);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+/* 6. Articles : chaque carte est un panneau peint */
 .grille-articles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.25rem;
-  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 1.5rem;
 }
 
-.carte-article,
-.carte-auteur,
-.formulaire-commentaire,
-.commentaire-item {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 1rem;
+.carte-article {
+  --peinture: var(--jaune);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--trait);
+  border-radius: var(--rayon);
+  background-color: var(--tole);
+}
+
+.carte-article:nth-child(4n + 2) {
+  --peinture: var(--ciel);
+}
+
+.carte-article:nth-child(4n + 3) {
+  --peinture: var(--orange);
+}
+
+.carte-article:nth-child(4n + 4) {
+  --peinture: var(--tole);
+}
+
+.carte-article h2 {
+  margin: 0;
+  padding: 1.1rem;
+  border-bottom: var(--trait);
+  background-color: var(--peinture);
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.carte-article h2 a {
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.carte-article h2 a:hover {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 3px;
+}
+
+.carte-article p {
+  flex: 1;
+  margin: 0;
+  padding: 1.1rem;
+  overflow-wrap: break-word;
+}
+
+.carte-article .infos-article {
+  flex: none;
+  padding-bottom: 0;
+}
+
+.carte-article button {
+  align-self: flex-start;
+  margin: 0 1.1rem 1.35rem;
+  background-color: var(--tole);
+}
+
+.carte-article button:hover {
+  background-color: var(--jaune);
+}
+
+.infos-article {
+  color: var(--nuit);
+  font-size: 0.975rem;
+  font-weight: 700;
+}
+
+/* Présentation de l'accueil */
+.presentation {
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+
+.presentation h1 {
+  margin-bottom: 1rem;
+}
+
+.presentation p {
+  max-width: 58ch;
+  margin: 0 0 1.5rem;
+  font-size: 1.175rem;
+}
+
+.lien-suite {
+  margin-top: 2rem;
+}
+
+/* Filtre par thème : les lignes du car */
+.lignes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.ligne {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--tole);
+}
+
+.ligne[aria-pressed="true"] {
+  background-color: var(--nuit);
+  color: #ffffff;
+}
+
+.ligne-numero {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background-color: var(--jaune);
+  color: var(--nuit);
+  font-size: 0.9rem;
+}
+
+/* 7. Page article */
+.page-article > p {
+  max-width: 68ch;
+  white-space: pre-line;
+}
+
+.page-article > h1 {
+  max-width: 22ch;
+}
+
+.page-article > h1 + p {
+  padding: 1.5rem;
+  border: var(--trait);
+  border-radius: var(--rayon);
+  background-color: var(--tole);
+  font-size: 1.175rem;
+}
+
+hr {
+  height: 17px;
+  margin: 3rem 0;
+  border: 0;
+  background: var(--frise) 0 0 / 34px 17px repeat-x;
+}
+
+/* 8. Recherche et formulaires */
+label {
+  color: var(--nuit);
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.85rem;
+  border: var(--trait);
+  border-radius: 10px;
+  background-color: var(--tole);
+  color: var(--texte);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+::placeholder {
+  color: #566985;
+  opacity: 1;
 }
 
 .barre-recherche {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  margin: 1rem 0;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
 }
 
-.barre-recherche input,
-.formulaire-commentaire input,
-.formulaire-commentaire textarea {
-  width: 100%;
-  max-width: 420px;
-  padding: 0.5rem 0.7rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  margin-top: 0.25rem;
-  margin-bottom: 0.75rem;
+.barre-recherche input {
+  flex: 1 1 240px;
+  max-width: 460px;
 }
 
-button {
-  cursor: pointer;
-  background-color: #0f766e;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 0.5rem 0.9rem;
+.formulaire-commentaire {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 640px;
+  padding: 1.5rem;
+  border: var(--trait);
+  border-radius: var(--rayon);
+  background-color: var(--ciel);
 }
 
-button:hover {
-  background-color: #115e59;
+.formulaire-commentaire h3,
+.formulaire-commentaire p {
+  margin: 0;
 }
 
-.liste-auteurs,
+.formulaire-commentaire h3 {
+  font-size: 1.35rem;
+}
+
+.formulaire-commentaire button {
+  justify-self: start;
+}
+
+/* 9. Commentaires */
 .liste-commentaires {
-  list-style: none;
-  padding: 0;
   display: grid;
   gap: 1rem;
+  max-width: 68ch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.commentaire-item {
+  padding: 1.1rem 1.25rem;
+  border-radius: 4px var(--rayon) var(--rayon);
+  background-color: var(--tole);
+  overflow-wrap: anywhere;
+}
+
+.commentaire-item strong {
+  color: var(--nuit);
+}
+
+.commentaire-item p {
+  margin: 0.35rem 0 0;
+}
+
+/* 10. Auteurs : des tickets de transport */
+.liste-auteurs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carte-auteur {
+  padding: 1.25rem 1.25rem 1.25rem 3.25rem;
+  background:
+    linear-gradient(var(--orange) 0 0) 0 0 / 2rem 100% no-repeat,
+    var(--tole);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  /* Bord droit perforé */
+  -webkit-mask: radial-gradient(circle at 100% 50%, transparent 6px, #000 6.5px) 0 0 / 100% 20px;
+  mask: radial-gradient(circle at 100% 50%, transparent 6px, #000 6.5px) 0 0 / 100% 20px;
+}
+
+.carte-auteur:nth-child(3n + 2) {
+  background-image: linear-gradient(var(--jaune) 0 0);
+}
+
+.carte-auteur:nth-child(3n) {
+  background-image: linear-gradient(var(--ciel) 0 0);
+}
+
+.carte-auteur h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.carte-auteur h2 a {
+  font-weight: 400;
+}
+
+.carte-auteur p {
+  margin: 0.15rem 0;
+}
+
+/* Fiche d'un auteur */
+.page-auteur > h1 {
+  margin-bottom: 1rem;
+}
+
+.page-auteur > h1 ~ p {
+  margin: 0.25rem 0;
+  overflow-wrap: anywhere;
+}
+
+.page-auteur > h2 {
+  margin: 2.5rem 0 1.25rem;
+}
+
+/* 11. Connexion, espace personnel et 404 */
+.page-connexion,
+.page-espace,
+.page-404 {
+  max-width: 620px;
+  margin: 1.5rem auto;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: var(--trait);
+  border-radius: var(--rayon);
+  background-color: var(--tole);
+}
+
+.page-connexion h1,
+.page-espace h1,
+.page-404 h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+}
+
+.page-connexion button,
+.page-espace button {
+  margin-top: 0.75rem;
+}
+
+.page-espace {
+  background-color: var(--ciel);
+}
+
+.page-404 {
+  background-color: var(--jaune);
+}
+
+/* Carnet de voyage */
+.carnet h2 {
+  margin: 2rem 0 0.5rem;
+}
+
+.tampons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tampon {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 1;
+  border: 3px dashed var(--nuit);
+  border-radius: 50%;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.tampon span {
+  font-size: 0.9rem;
+}
+
+.tampon--obtenu {
+  border-style: double;
+  border-width: 7px;
+  background-color: var(--jaune);
+  color: var(--nuit);
+  transform: rotate(-6deg);
+}
+
+.tampon--obtenu:nth-child(even) {
+  transform: rotate(5deg);
+}
+
+/* 12. États */
+.etat-chargement,
+.etat-vide,
+.etat-erreur,
+.message-erreur {
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  background-color: var(--tole);
+  font-weight: 600;
+}
+
+.etat-chargement::before {
+  content: "";
+  display: block;
+  height: 17px;
+  margin-bottom: 0.75rem;
+  background: var(--frise) 0 0 / 34px 17px repeat-x;
+  animation: rouler 0.8s linear infinite;
 }
 
 .etat-erreur,
 .message-erreur {
-  color: #b91c1c;
-  background-color: #fef2f2;
-  padding: 0.75rem 1rem;
-  border-radius: 6px;
+  background-color: var(--brique);
+  color: #ffffff;
+}
+
+@keyframes rouler {
+  to {
+    background-position-x: 34px;
+  }
+}
+
+/* 13. Écrans larges */
+@media (min-width: 900px) {
+  .barre-navigation {
+    justify-content: space-between;
+    padding-inline: max(1.5rem, calc((100% - 1108px) / 2));
+  }
+
+  .liens-navigation {
+    display: flex;
+    width: auto;
+  }
+
+  .contenu-principal {
+    padding-top: 3rem;
+  }
+
+  .grille-articles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* À l'accueil, le premier article occupe quatre cases. */
+  .page-accueil .carte-article:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .page-accueil .carte-article:first-child h2 {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    padding: 1.75rem;
+    font-size: 2.35rem;
+    line-height: 1.15;
+  }
+
+  .page-accueil .carte-article:first-child p {
+    flex: 0 1 auto;
+    padding: 1.25rem 1.75rem;
+    font-size: 1.175rem;
+  }
+
+  .page-accueil .carte-article:first-child .infos-article {
+    padding-bottom: 0;
+    font-size: 0.975rem;
+  }
+
+  .page-accueil .carte-article:first-child button {
+    margin: 0 1.75rem 1.75rem;
+  }
+}
+
+/* 14. Mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
